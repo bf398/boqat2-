@@ -1,0 +1,22 @@
+{
+  "name": "bluff-bet",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "workspaces": ["shared", "server", "client"],
+  "scripts": {
+    "dev": "npm run dev -w server",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "typecheck": "tsc -p shared && tsc -p server && tsc -p client && tsc -p .",
+    "test": "vitest run",
+    "bots": "tsx scripts/bots.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "socket.io-client": "^4.8.4",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}
